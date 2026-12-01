@@ -685,7 +685,7 @@ footer {
 /* Hero with photo background */
 .hero.has-photo {
   background:
-    linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(27,77,46,0.55) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(12,40,22,0.65) 100%),
     var(--hero-bg) var(--hero-bg-pos, center) / cover no-repeat;
   min-height: 420px;
   display: flex;
@@ -717,7 +717,7 @@ footer {
 @media (max-width: 600px) {
   .hero.has-photo {
     background:
-      linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(27,77,46,0.55) 100%),
+      linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(12,40,22,0.65) 100%),
       var(--hero-bg-sm, var(--hero-bg)) var(--hero-bg-pos, center) / cover no-repeat;
   }
 }
@@ -884,3 +884,10 @@ footer {
 main:focus{outline:none}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+
+/* readability: links in green heroes and tinted boxes */
+.hero p a:not(.hero-cta) { color: #fff; text-decoration: underline; }
+.callout a { color: var(--green-dark); }
+.review-stars { color: var(--amber-dark); }
+.hero.has-photo p { opacity: 1; }
+.hero.has-photo .hero-badge { background: rgba(0,0,0,0.45); color: #fff; }
