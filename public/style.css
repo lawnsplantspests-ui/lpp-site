@@ -307,6 +307,8 @@ li { margin-bottom: 6px; }
   font-family: Arial, sans-serif;
 }
 .quote-form button:hover { background: #8c5000; }
+.text-photo-btn { display: inline-block; background: var(--amber-dark); color: #fff !important; padding: 14px 22px; font-weight: bold; border-radius: var(--radius); text-decoration: none; font-family: Arial, sans-serif; }
+.text-photo-btn:hover { background: #8c5000; text-decoration: none; }
 .quote-form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
