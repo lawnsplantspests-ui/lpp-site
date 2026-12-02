@@ -893,3 +893,5 @@ main:focus{outline:none}
 .review-stars { color: var(--amber-dark); }
 .hero.has-photo p { opacity: 1; }
 .hero.has-photo .hero-badge { background: rgba(0,0,0,0.45); color: #fff; }
+.text-alt { margin: 8px 0 0 10px; }
+@media (max-width: 600px) { .text-alt { margin-left: 0; } }
