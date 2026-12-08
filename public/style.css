@@ -925,3 +925,9 @@ a.card-link { display: block; color: inherit; text-decoration: none; transition:
 a.card-link:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--green-mid); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
 a.card-link:hover h3 { color: var(--green-mid); }
 a.card-link:focus-visible { outline: 3px solid var(--amber-dark); outline-offset: 3px; }
+
+/* A card left alone on the last row of a 3-across grid sits in the middle column */
+.cards { container-type: inline-size; }
+@container (min-width: 880px) and (max-width: 1179px) {
+  .cards > :last-child:nth-child(3n+1) { grid-column: 2; }
+}
