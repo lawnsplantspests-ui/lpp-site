@@ -728,6 +728,7 @@ footer {
 .card .card-thumb {
   display: block;
   width: calc(100% + 48px);
+  max-width: none;
   height: 180px;
   margin: -24px -24px 16px;
   object-fit: cover;
