@@ -60,6 +60,11 @@
     document.querySelectorAll('a[data-nav]').forEach(function (a) {
       if (a.getAttribute('href') === currentFile) a.classList.add('active');
     });
+    // Light up the dropdown heading that holds the current page
+    document.querySelectorAll('.dd-menu a.active').forEach(function (a) {
+      var top = a.closest('.dd').querySelector('.dd-top');
+      if (top) top.classList.add('active');
+    });
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', markActive);

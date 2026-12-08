@@ -934,7 +934,7 @@ a.card-link:focus-visible { outline: 3px solid var(--amber-dark); outline-offset
 
 /* Tablets and small laptops: the menu folds into the menu button instead of stacking 3-4 rows of links
    (same switch point as the Apiary site) */
-@media (max-width: 1300px) {
+@media (max-width: 900px) {
   .menu-toggle { display: flex; }
   .bottom-nav { position: relative; }
   .bottom-nav nav {
@@ -959,3 +959,69 @@ a.card-link:focus-visible { outline: 3px solid var(--amber-dark); outline-offset
 @media (min-width: 769px) and (max-width: 1299px) {
   .hero.has-photo > .trust-bar .trust-bar-inner { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: center; gap: 8px 30px; }
 }
+
+/* ── MENU DROPDOWNS (computers) ─────────────────────────── */
+nav .dd { position: relative; }
+nav .dd-top {
+  background: none; border: 0; cursor: pointer;
+  color: rgba(255,255,255,0.88);
+  font-family: Arial, sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.03em;
+  padding: 8px 12px; border-radius: var(--radius);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+nav .dd-top::after {
+  content: ''; width: 0; height: 0;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--amber);
+  transition: transform 0.15s;
+}
+nav .dd:hover .dd-top, nav .dd:focus-within .dd-top, nav .dd-top.active { color: #fff; }
+nav .dd:hover .dd-top::after, nav .dd:focus-within .dd-top::after { transform: rotate(180deg); }
+nav .dd-top.active { box-shadow: inset 0 -2px 0 var(--amber); border-radius: 0; }
+nav .dd-menu {
+  position: absolute; top: 100%; left: 50%; z-index: 50;
+  transform: translate(-50%, 6px);
+  min-width: 220px; padding: 8px;
+  background: #fff; border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+  display: flex; flex-direction: column; align-items: stretch;
+  opacity: 0; visibility: hidden; transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+nav .dd-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+nav .dd:hover .dd-menu, nav .dd:focus-within .dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+nav .dd-menu a { color: var(--green-dark); font-size: 0.9rem; padding: 9px 12px; border-radius: 6px; }
+nav .dd-menu a::after { display: none; }
+nav .dd-menu a:hover, nav .dd-menu a.active { background: var(--green-light); color: var(--green-dark); text-decoration: none; }
+nav .nav-cta { margin-left: 8px; }
+
+/* Menu button (tablets and phones): groups listed with small headings */
+@media (max-width: 900px) {
+  nav .dd { width: 100%; text-align: center; }
+  nav .dd-top {
+    pointer-events: none; cursor: default; width: 100%; justify-content: center;
+    color: var(--amber); font-size: 0.74rem; font-weight: bold; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 12px 4px;
+  }
+  nav .dd-top::after { display: none; }
+  nav .dd-top.active { box-shadow: none; }
+  nav .dd-menu {
+    position: static; transform: none; opacity: 1; visibility: visible;
+    background: none; box-shadow: none; padding: 0; min-width: 0; align-items: center;
+  }
+  nav .dd-menu::before { display: none; }
+  nav .dd-menu a { color: rgba(255,255,255,0.9); padding: 8px 12px; }
+  nav .dd-menu a:hover, nav .dd-menu a.active { background: rgba(255,255,255,0.1); color: #fff; }
+  nav .nav-cta { margin: 14px 0 0; }
+}
+
+/* Home: seasonal "book next season" note */
+.season-note { padding: 28px 24px 0; }
+.season-note-inner {
+  max-width: 1052px; margin: 0 auto;
+  background: var(--green-light); border: 1px solid var(--border); border-left: 5px solid var(--amber);
+  border-radius: var(--radius); padding: 22px 26px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+}
+.season-note h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 2.4vw, 1.5rem); color: var(--green-dark); }
+.season-note p { margin: 0; max-width: 620px; }
+.season-note-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.season-note .hero-cta { font-size: 0.95rem; padding: 11px 20px; }
+.season-note .text-alt { margin: 0; }
