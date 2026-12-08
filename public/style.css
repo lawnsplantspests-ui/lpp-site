@@ -931,3 +931,31 @@ a.card-link:focus-visible { outline: 3px solid var(--amber-dark); outline-offset
 @container (min-width: 880px) and (max-width: 1179px) {
   .cards > :last-child:nth-child(3n+1) { grid-column: 2; }
 }
+
+/* Tablets and small laptops: the menu folds into the menu button instead of stacking 3-4 rows of links
+   (same switch point as the Apiary site) */
+@media (max-width: 1300px) {
+  .menu-toggle { display: flex; }
+  .bottom-nav { position: relative; }
+  .bottom-nav nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--green-dark);
+    flex-direction: column;
+    padding: 12px 16px 20px;
+    gap: 2px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    z-index: 10;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  .bottom-nav nav.open { display: flex; }
+  .bottom-nav nav a { font-size: 0.92rem; padding: 10px 12px; }
+}
+/* Tablets and small laptops: trust bar on the photo as a tidy 3 x 2 block */
+@media (min-width: 769px) and (max-width: 1299px) {
+  .hero.has-photo > .trust-bar .trust-bar-inner { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; justify-items: center; gap: 8px 30px; }
+}
