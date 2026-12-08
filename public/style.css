@@ -918,3 +918,9 @@ main:focus{outline:none}
   }
   .hero.has-photo > .trust-bar .trust-item { color: var(--green-dark); text-shadow: none; }
 }
+
+/* Whole card is the link (no "Learn more" text link) */
+a.card-link { display: block; color: inherit; text-decoration: none; transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s; }
+a.card-link:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--green-mid); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+a.card-link:hover h3 { color: var(--green-mid); }
+a.card-link:focus-visible { outline: 3px solid var(--amber-dark); outline-offset: 3px; }
