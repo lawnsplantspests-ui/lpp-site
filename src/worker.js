@@ -6,8 +6,10 @@
 // IP and blocks Cloudflare's shared egress IPs; Telegram does not.
 // Credentials live in the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets.
 
-// Skip search engines, crawlers, link previews, and monitoring tools
-const BOT_RE = /bot|crawl|spider|slurp|bing|yandex|duckduck|baidu|facebookexternalhit|whatsapp|telegram|preview|curl|wget|python|java|go-http|headless|lighthouse|pingdom|uptime|monitor|scan|validator/i;
+// Skip search engines, crawlers, link previews, monitoring tools, AI assistants
+// browsing for someone (ChatGPT-User, Claude-User, Perplexity-User have no
+// "bot" in the name) and scripted browsers/HTTP libraries
+const BOT_RE = /bot|crawl|spider|slurp|bing|yandex|duckduck|baidu|facebookexternalhit|whatsapp|telegram|preview|curl|wget|python|java|go-http|headless|lighthouse|pingdom|uptime|monitor|scan|validator|chatgpt|openai|claude|anthropic|perplexity|cohere|mistral|meta-external|bytespider|semrush|ahrefs|dataforseo|axios|node-fetch|okhttp|httpclient|scrapy|phantom|puppeteer|playwright|selenium/i;
 
 // Data-center / cloud / crawler networks. Visits from these come from
 // servers, not people — automated crawlers that spoof a browser UA to
