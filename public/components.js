@@ -47,10 +47,7 @@
     window.siteTrack(name, { link_location: where });
   }, true);
 
-  // Add favicon globally
-  document.head.insertAdjacentHTML('beforeend',
-    '<link rel="icon" type="image/png" href="/images/lpp-logo-mark-nav.png">' +
-    '<link rel="apple-touch-icon" href="/images/lpp-logo-mark-nav.png">');
+  // Favicon is written into each page's <head> (12/10/26), so Google and Bing see it without JS.
 
   // The header and footer are written into each page from partials/ by
   // tools/build_chrome.py. Here we only highlight the current page's menu link.
